@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KI-Weiterbildung Soziale Arbeit · Michael Schalla</title>
+<meta name="description" content="Praxisnahe KI-Weiterbildung für die Soziale Arbeit: Impulse, Workshops und Begleitung für Träger, Teams und Einzelpersonen. Mit Haltung, Datenschutz und fachlicher Verantwortung.">
+<meta name="author" content="Michael Schalla">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0F1412">
+<link rel="canonical" href="https://ki-soziale-arbeit.eu/">
+<link rel="preload" href="fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/Inter-Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="KI-Weiterbildung Soziale Arbeit">
+<meta property="og:title" content="Mit KI arbeiten, ohne die Haltung zu verlieren.">
+<meta property="og:description" content="Praxisnahe KI-Weiterbildung für die Soziale Arbeit: Impulse, Workshops und Begleitung für Träger, Teams und Einzelpersonen. Mit Haltung, Datenschutz und fachlicher Verantwortung.">
+<meta property="og:url" content="https://ki-soziale-arbeit.eu/">
+<meta property="og:image" content="https://ki-soziale-arbeit.eu/michael-schalla.jpg">
+<meta name="twitter:card" content="summary">
+<style>
+/* Schrift: Inter (SIL Open Font License), selbst gehostet, nur lateinische Zeichen. Lizenz: fonts/OFL.txt */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/Inter-Regular.woff') format('woff'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/Inter-Medium.woff') format('woff'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/Inter-SemiBold.woff') format('woff'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/Inter-Bold.woff') format('woff'); }
+/* Layout: eine ruhige Einzelseite, schmale Spalte, viel Luft, Linien statt Kästen. Dunkel zuerst, hell folgt dem System. */
+:root {
+  --bg: #0F1412;
+  --surface: #171E1B;
+  --line: #26302C;
+  --fg: #E8EEEA;
+  --muted: #9AA8A1;
+  --accent: #E2B04A;
+  --on-accent: #0F1412;
+  --display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #F6F8F6;
+    --surface: #FFFFFF;
+    --line: #D9E1DC;
+    --fg: #14201B;
+    --muted: #4F5F57;
+    --accent: #8A5A00;
+    --on-accent: #FFFFFF;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #F6F8F6;
+  --surface: #FFFFFF;
+  --line: #D9E1DC;
+  --fg: #14201B;
+  --muted: #4F5F57;
+  --accent: #8A5A00;
+  --on-accent: #FFFFFF;
+  color-scheme: light;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+.band { border-top: 1px solid var(--line); padding-block: 64px; }
+.band.tint { background: var(--surface); }
+
+.label {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+h1, h2, h3 { font-family: var(--display); font-weight: 700; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(40px, 6vw, 72px); line-height: 1.05; letter-spacing: -0.02em; max-width: 880px; }
+h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.15; letter-spacing: -0.01em; max-width: 720px; }
+h3 { font-size: 22px; line-height: 1.25; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+
+.head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+
+/* Kopfzeile */
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-block: 20px; }
+.brand { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.brand b { font-family: var(--display); font-size: 26px; line-height: 1.1; white-space: nowrap; }
+.brand span { font-family: var(--mono); font-size: 12px; text-transform: uppercase; white-space: nowrap; color: var(--muted); }
+/* Navigation: Leiste in der Kopfzeile, Symbol über Beschriftung */
+.tabbar { flex: 1 1 100%; max-width: 100%; box-sizing: border-box; display: flex; gap: 0; padding: 6px; border: 1px solid var(--line); border-radius: 28px; background: var(--surface); }
+.tabbar a { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 2px; border-radius: 20px; font-size: 11px; font-weight: 500; line-height: 1.2; white-space: nowrap; color: var(--muted); }
+.tabbar a:hover { color: var(--fg); }
+.tabbar a[aria-current] { color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, transparent); }
+.tabbar svg { width: 24px; height: 24px; flex: none; }
+@media (max-width: 380px) { .tabbar a { font-size: 9px; padding: 10px 0; letter-spacing: -0.03em; } .tabbar { padding: 3px; } .tabbar svg { width: 20px; height: 20px; } }
+@media (max-width: 420px) { .tabbar a { font-size: 10px; letter-spacing: -0.01em; } .tabbar { padding: 4px; } }
+@media (min-width: 640px) { .tabbar { flex: 0 0 auto; gap: 2px; } .tabbar a { padding: 8px 16px; font-size: 13px; } .top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); } }
+
+/* Tipp-Effekt in der Hero-Überschrift */
+.tw .c { visibility: hidden; }
+.tw .c.on { visibility: visible; }
+.tw .w { display: inline-block; white-space: nowrap; }
+.tw .caret { display: inline-block; position: relative; width: 0; height: 0.9em; vertical-align: baseline; }
+.tw .caret::after { content: ""; position: absolute; left: 0.05em; bottom: -0.02em; width: 0.07em; height: 0.85em; background: var(--accent); animation: caret-blink 1s steps(1) infinite; }
+.tw .c.hot { color: var(--fg); }
+.tw .c.hot.blink { animation: i-blink 0.8s ease-in-out 3; }
+@keyframes caret-blink { 50% { opacity: 0; } }
+@keyframes i-blink { 50% { opacity: 0.12; } }
+@media (prefers-reduced-motion: reduce) { .tw .caret::after, .tw .c.hot.blink { animation: none; } }
+
+@media (min-width: 640px) { main[id], section[id] { scroll-margin-top: 128px; } }
+
+/* Buttons */
+.btn { display: inline-block; padding: 14px 28px; border-radius: 8px; font-weight: 600; font-size: 16px; }
+.btn.solid { background: var(--accent); color: var(--on-accent); }
+.btn.solid:hover { filter: brightness(1.08); }
+.btn.ghost { border: 1px solid var(--line); color: var(--fg); font-weight: 500; }
+.btn.ghost:hover { border-color: var(--muted); }
+
+/* Hero */
+.hero { padding-block: 56px 104px; }
+.hero .wrap { display: flex; flex-direction: column; gap: 32px; }
+.hero .lead { font-size: 20px; max-width: 640px; }
+.row { display: flex; flex-wrap: wrap; gap: 16px; }
+.who { display: flex; flex-wrap: wrap; gap: 12px 32px; padding-top: 16px; font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+
+/* Angebot */
+.cards { display: flex; flex-wrap: wrap; gap: 24px; }
+.card { flex: 1 1 300px; min-width: 0; box-sizing: border-box; padding: 32px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); display: flex; flex-direction: column; gap: 16px; }
+.band.tint .card { background: var(--bg); }
+.card .meta { margin-top: auto; padding-top: 8px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+
+/* Stufen */
+.ladder { display: flex; flex-direction: column; }
+.rung { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px 48px; align-items: center; padding: 28px 0; border-top: 1px solid var(--line); }
+.rung .txt { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.rung small { font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 4px; background: var(--accent); width: var(--w); }
+
+/* Ablauf: echte Reihenfolge */
+.steps { display: flex; flex-wrap: wrap; gap: 32px; }
+.step { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 12px; padding-top: 24px; border-top: 2px solid var(--accent); }
+.step small { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+
+/* Wissen */
+.groups { display: flex; flex-wrap: wrap; gap: 48px 40px; }
+.group { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; }
+.group h3 { padding-bottom: 16px; }
+#wissen .group { flex: 1 1 calc(50% - 20px); }
+@media (max-width: 700px) { #wissen .group { flex-basis: 100%; } }
+.res { display: flex; flex-direction: column; gap: 6px; padding: 18px 0; border-top: 1px solid var(--line); }
+a.res:hover .res-t { color: var(--accent); }
+.res-t { font-family: var(--display); font-weight: 500; font-size: 18px; line-height: 1.3; }
+a.res .res-t::after { content: "\00a0↗"; font-family: var(--body); font-size: 14px; color: var(--muted); }
+.res-m { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; color: var(--muted); }
+.res-d { font-size: 15px; color: var(--muted); }
+
+/* Über mich */
+.about .wrap { display: flex; flex-direction: column; gap: 40px; }
+.about-top { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "photo" "text"; gap: 24px; }
+.about-head { grid-area: head; display: flex; flex-direction: column; gap: 12px; }
+.about-lists { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.about-lists .col { min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.photo { grid-area: photo; width: 132px; max-width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; display: block; border: 1px solid var(--line); border-radius: 10px; }
+/* Dunkelmodus: Foto im Farbton der Seite (Duotone), damit der helle Hintergrund nicht herausleuchtet */
+@media (prefers-color-scheme: dark) { .photo { filter: url(#duo); } }
+.about .text { grid-area: text; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.about .text p { max-width: 60ch; }
+/* Ab Tablet: gleiche zwei Spalten für Text/Foto und für die Listen darunter, alles bündig */
+@media (min-width: 761px) {
+  .about-top, .about-lists { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: 64px; }
+  .about-top { grid-template-areas: "head photo" "text photo"; row-gap: 24px; grid-template-rows: auto 1fr; }
+  .about-top .photo { width: 260px; align-self: start; justify-self: start; }
+  .about-lists { row-gap: 40px; }
+}
+
+/* Stationen */
+.demo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px; align-items: stretch; }
+.demo .box { box-sizing: border-box; padding: 28px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); display: flex; flex-direction: column; gap: 16px; }
+.demo .tag { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.demo .box.good { border-color: var(--accent); }
+.demo .box.good .tag { color: var(--accent); }
+.demo .prompt { margin: 0; font-size: 16px; line-height: 1.6; white-space: pre-wrap; }
+.demo .pii { background: rgba(214, 82, 70, 0.22); border-radius: 3px; padding: 0 3px; }
+.demo .stack { display: grid; }
+.demo .stack > * { grid-area: 1 / 1; }
+.demo .ghost { visibility: hidden; }
+.demo .caret-d { display: inline-block; width: 2px; height: 1em; margin-left: 1px; vertical-align: text-bottom; background: var(--accent); animation: caret-blink 1s steps(1) infinite; }
+.demo-tips { margin: 32px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px 32px; }
+.demo-tips li { padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+.demo-tips b { display: block; color: var(--fg); font-weight: 600; margin-bottom: 2px; }
+@media (prefers-reduced-motion: reduce) { .demo .caret-d { animation: none; } }
+.week-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.week-wrap .box { box-sizing: border-box; padding: 28px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); display: flex; flex-direction: column; gap: 16px; }
+.week-wrap .tag { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.week-wrap .box.good { border-color: var(--accent); }
+.week-wrap .box.good .tag { color: var(--accent); }
+.week-wrap .prompt { margin: 0; font-size: 16px; line-height: 1.6; }
+.week { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.week .day { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.week .dn { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+.slot { overflow-wrap: break-word; hyphens: manual; box-sizing: border-box; padding: 9px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); font-size: 14px; line-height: 1.35; display: flex; flex-direction: column; gap: 2px; opacity: 0; transform: translateY(6px); transition: opacity .45s ease, transform .45s ease; }
+.week.go .slot { opacity: 1; transform: none; }
+.slot small { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; color: var(--muted); }
+.slot.hoch { border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--bg)); }
+.slot.mittel { border-left: 3px solid var(--muted); }
+.slot.niedrig { border-style: dashed; }
+.slot.fest { background: var(--line); border-color: transparent; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; color: var(--muted); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1px solid var(--line); background: var(--bg); }
+.legend i.hoch { background: color-mix(in srgb, var(--accent) 40%, var(--bg)); border-color: var(--accent); }
+.legend i.mittel { border: 1px solid var(--line); border-left: 3px solid var(--muted); }
+.legend i.niedrig { border: 1px dashed var(--muted); }
+.legend i.fest { background: var(--line); border-color: transparent; }
+@media (max-width: 700px) { .week { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
+@media (prefers-reduced-motion: reduce) { .slot { opacity: 1; transform: none; transition: none; } }
+.res3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 24px 32px; }
+.res3 h3 { margin: 0 0 8px; line-height: 1.3; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-weight: 500; }
+.res3 ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.res3 li { padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+.res3 li b { display: block; color: var(--fg); font-weight: 600; margin-bottom: 2px; }
+.stations { list-style: none; margin: 0; padding: 0; }
+.stations li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+.stations .when { font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 3px; }
+.stations b { font-weight: 600; }
+.stations .note { display: block; color: var(--muted); font-size: 15px; }
+.stations .now { display: inline-block; margin-left: 8px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+@media (max-width: 560px) { .stations li { grid-template-columns: minmax(0, 1fr); } }
+
+/* Kontakt */
+.contact .wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
+.contact h2 { font-size: clamp(32px, 5vw, 56px); line-height: 1.1; letter-spacing: -0.02em; }
+.contact p { font-size: 19px; max-width: 560px; }
+.mail { font-family: var(--mono); font-size: 18px; padding: 14px 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); max-width: 100%; overflow-wrap: anywhere; }
+a.mail { display: inline-block; }
+a.mail:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Rechtliches */
+.legal { border-top: 1px solid var(--line); padding-block: 48px; }
+.legal .wrap { display: flex; flex-direction: column; gap: 12px; }
+.legal h2 { font-size: 24px; line-height: 1.2; }
+.legal h3 { font-size: 16px; line-height: 1.3; margin-top: 10px; }
+
+/* Fuß */
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 32px; padding-block: 12px; align-items: center; font-size: 14px; color: var(--muted); }
+footer .links { display: flex; gap: 24px; }
+footer .links a { display: inline-block; padding-block: 11px; }
+footer a:hover { color: var(--fg); }
+
+@media (max-width: 560px) {
+  .band { padding-block: 44px; }
+  .hero { padding-block: 40px 64px; }
+  .card { padding: 24px; }
+}
+</style>
+<noscript><style>.slot{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.06 0.66"/><feFuncG type="table" tableValues="0.08 0.71"/><feFuncB type="table" tableValues="0.07 0.69"/></feComponentTransfer></filter></svg>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <b>Michael Schalla</b>
+      <span>KI · Soziale Arbeit · Ethik</span>
+    </a>
+    <nav class="tabbar" aria-label="Hauptnavigation">
+      <a href="#angebot">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg>
+        <span>Angebot</span>
+      </a>
+      <a href="#stufen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        <span>Stufen</span>
+      </a>
+      <a href="#beispiel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg>
+        <span>Beispiele</span>
+      </a>
+      <a href="#ablauf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        <span>Ablauf</span>
+      </a>
+      <a href="#wissen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
+        <span>Wissen</span>
+      </a>
+      <a href="#ueber-mich">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Über mich</span>
+      </a>
+      <a href="#kontakt">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Kontakt</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <span class="label">Weiterbildung für die Soziale Arbeit</span>
+      <h1>Mit KI arbeiten, ohne die Haltung zu verlieren.</h1>
+      <script>
+      (function () {
+        var h = document.querySelector('.hero h1');
+        if (!h) return;
+        var text = h.textContent.trim();
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var box = document.createElement('span');
+        box.setAttribute('aria-hidden', 'true');
+        var chars = [];
+        var words = text.split(' ');
+        words.forEach(function (word, wi) {
+          var w = document.createElement('span');
+          w.className = 'w';
+          word.split('').forEach(function (ch) {
+            var c = document.createElement('span');
+            c.className = 'c';
+            c.textContent = ch;
+            w.appendChild(c);
+            chars.push(c);
+          });
+          box.appendChild(w);
+          if (wi < words.length - 1) box.appendChild(document.createTextNode(' '));
+        });
+        h.setAttribute('aria-label', text);
+        h.classList.add('tw');
+        h.textContent = '';
+        h.appendChild(box);
+        if (reduce) {
+          chars.forEach(function (c) { c.classList.add('on'); });
+          return;
+        }
+        var caret = document.createElement('span');
+        caret.className = 'caret';
+        var timer = null;
+        var token = 0;
+        function reset() {
+          clearTimeout(timer);
+          token += 1;
+          chars.forEach(function (c) { c.classList.remove('on'); });
+          if (caret.parentNode) caret.parentNode.removeChild(caret);
+        }
+        function play() {
+          reset();
+          var mine = token;
+          var i = 0;
+          chars[0].parentNode.insertBefore(caret, chars[0]);
+          function step() {
+            if (mine !== token) return;
+            var c = chars[i];
+            c.classList.add('on');
+            c.parentNode.insertBefore(caret, c.nextSibling);
+            i += 1;
+            if (i >= chars.length) {
+              timer = setTimeout(function () {
+                if (mine === token && caret.parentNode) caret.parentNode.removeChild(caret);
+              }, 2400);
+              return;
+            }
+            var delay = 50 + Math.random() * 40;
+            if (c.textContent === ',') delay += 260;
+            timer = setTimeout(step, delay);
+          }
+          timer = setTimeout(step, 400);
+        }
+        play();
+        if ('IntersectionObserver' in window) {
+          var wasOut = false;
+          new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (!e.isIntersecting) {
+                wasOut = true;
+              } else if (wasOut && e.intersectionRatio >= 0.6) {
+                wasOut = false;
+                play();
+              }
+            });
+          }, { threshold: [0, 0.6] }).observe(h);
+        }
+      })();
+      </script>
+      <p class="lead muted">Praxisnahe Weiterbildungen für Teams, Einrichtungen und einzelne Personen im sozialen Bereich. Ohne Technikjargon, mit klarem Blick auf Datenschutz, Ethik und den Arbeitsalltag.</p>
+      <div class="row">
+        <a class="btn solid" href="#kontakt">Erstgespräch anfragen</a>
+        <a class="btn ghost" href="#angebot">Angebot ansehen</a>
+      </div>
+      <div class="who">
+        <span>Träger</span>
+        <span>Teams</span>
+        <span>Einzelpersonen</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="angebot">
+    <div class="wrap">
+      <div class="head">
+        <span class="label">Angebot</span>
+        <h2>Drei Formate, passend zu Ihrem Bedarf</h2>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>Impulsvortrag</h3>
+          <p class="muted">Ein erster Überblick: Was kann KI, was nicht, und was bedeutet das für unsere Arbeit? Für jede Ebene der Sozialen Arbeit, von der Fachkraft bis zur Leitung.</p>
+          <span class="meta">Stufe 1 · Dauer nach Absprache</span>
+        </article>
+        <article class="card">
+          <h3>Workshop</h3>
+          <p class="muted">Praxisnah am eigenen Arbeitsalltag: Prompts formulieren, Dokumente erstellen und überarbeiten, Werkzeuge sicher ausprobieren.</p>
+          <span class="meta">Stufen 2–3 · Dauer nach Absprache</span>
+        </article>
+        <article class="card">
+          <h3>Team-Begleitung</h3>
+          <p class="muted">Ein kurzer Termin pro Woche mit dem Team: gemeinsam Agenten und Prompts erstellen und die tägliche Arbeit damit verwalten.</p>
+          <span class="meta">Stufen 4–5 · Wöchentlich, Dauer nach Absprache</span>
+        </article>
+      </div>
+      <p class="muted" style="margin-top: 32px; font-size: 16px">In allen Formaten dabei: Datenschutz, Ethik und die Grenzen von KI. Gearbeitet werden kann auf Grundlage von Claude, ChatGPT, Gemini oder Mistral.</p>
+    </div>
+  </section>
+
+  <section class="band" id="stufen">
+    <div class="wrap">
+      <div class="head">
+        <span class="label">Stufen</span>
+        <h2>Von der ersten Frage zum Agenten</h2>
+        <p class="muted">Sie müssen nicht bei Stufe 1 anfangen. Jede Stufe ist für sich nützlich. Der Balken zeigt, wie viel Vorbereitung und Absicherung sie in Ihrer Einrichtung braucht.</p>
+      </div>
+      <div class="ladder">
+        <div class="rung">
+          <div class="txt">
+            <small>Stufe 1 · niedrigschwellig</small>
+            <h3>Einzelner Prompt</h3>
+            <p class="muted">Eine Frage, eine Antwort. Zum Beispiel einen Elternbrief in einfache Sprache umschreiben. Sofort startklar, ohne Vorkenntnisse.</p>
+          </div>
+          <div class="bar" aria-hidden="true"><i style="--w: 20%"></i></div>
+        </div>
+        <div class="rung">
+          <div class="txt">
+            <small>Stufe 2</small>
+            <h3>Prompt-Vorlage</h3>
+            <p class="muted">Bewährte Anfragen mit Platzhaltern, im Team geteilt. Sinnvoll für Aufgaben, die oft wiederkehren, etwa Gesprächsnotizen ordnen.</p>
+          </div>
+          <div class="bar" aria-hidden="true"><i style="--w: 40%"></i></div>
+        </div>
+        <div class="rung">
+          <div class="txt">
+            <small>Stufe 3</small>
+            <h3>Assistent mit Anweisungen</h3>
+            <p class="muted">Ein eingerichteter Assistent kennt Rolle, Sprache und Regeln Ihrer Einrichtung und arbeitet immer nach demselben Muster.</p>
+          </div>
+          <div class="bar" aria-hidden="true"><i style="--w: 60%"></i></div>
+        </div>
+        <div class="rung">
+          <div class="txt">
+            <small>Stufe 4</small>
+            <h3>Agent mit Werkzeugen</h3>
+            <p class="muted">Erledigt mehrere Schritte selbst: Unterlagen lesen, einen Entwurf schreiben, das Ergebnis prüfen lassen. Ein Mensch gibt am Ende frei.</p>
+          </div>
+          <div class="bar" aria-hidden="true"><i style="--w: 80%"></i></div>
+        </div>
+        <div class="rung">
+          <div class="txt">
+            <small>Stufe 5 · umfangreich</small>
+            <h3>Agenten im Arbeitsablauf</h3>
+            <p class="muted">Mehrere Agenten mit festen Freigaben und einem Datenschutzkonzept. Braucht klare Leitlinien, Zeit und die Beteiligung des ganzen Teams.</p>
+          </div>
+          <div class="bar" aria-hidden="true"><i style="--w: 100%"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint" id="beispiel">
+    <div class="wrap">
+      <div class="head">
+        <span class="label">Beispiel 1 · Datenschutz</span>
+        <h2>Derselbe Auftrag, einmal DSGVO- und AI-Act-konform</h2>
+        <p class="muted">Ein frei erfundenes Beispiel aus dem Arbeitsalltag. Es zeigt Grundsätze, ersetzt aber keine Rechtsberatung.</p>
+      </div>
+      <div class="demo">
+        <div class="box">
+          <span class="tag">Nicht so</span>
+          <p class="prompt">Schreibe einen Entwicklungsbericht für <span class="pii">Lena Hoffmann</span>, geb. <span class="pii">14.03.2011</span>, wohnhaft <span class="pii">Karl-Marx-Straße 12, Berlin-Neukölln</span>. Nach der Trennung der Eltern hat Lena Schulangst entwickelt, ihre Mutter <span class="pii">Sandra Hoffmann</span> ist alkoholabhängig. Das <span class="pii">Jugendamt Neukölln</span> ist eingebunden.</p>
+          <p class="muted" style="margin:0;font-size:15px">Name, Geburtsdatum, Adresse und Familiensituation gehen an ein Tool, obwohl die Aufgabe sie nicht braucht. Das widerspricht der Datenminimierung (Art. 5 DSGVO). Gesundheitsdaten sind besonders geschützt (Art. 9 DSGVO), und Angaben aus der Beratung unterliegen der Schweigepflicht (§ 203 StGB).</p>
+        </div>
+        <div class="box good">
+          <span class="tag">Besser so · DSGVO und AI Act</span>
+          <div class="stack">
+            <p class="prompt ghost" aria-hidden="true">Schreibe den Entwurf eines Entwicklungsberichts über ein Mädchen, 12 Jahre. Situation: Schulangst nach der Trennung der Eltern, belastete familiäre Lage, das Jugendamt ist eingebunden. Gliedere in Ausgangslage, Beobachtungen, Ziele und nächste Schritte. Namen und Details ergänze ich selbst im Dokument. Ich prüfe den Entwurf fachlich und entscheide über Inhalt und Maßnahmen.</p>
+            <p class="prompt" id="demo-typed" aria-label="Schreibe den Entwurf eines Entwicklungsberichts über ein Mädchen, 12 Jahre. Situation: Schulangst nach der Trennung der Eltern, belastete familiäre Lage, das Jugendamt ist eingebunden. Gliedere in Ausgangslage, Beobachtungen, Ziele und nächste Schritte. Namen und Details ergänze ich selbst im Dokument. Ich prüfe den Entwurf fachlich und entscheide über Inhalt und Maßnahmen.">Schreibe den Entwurf eines Entwicklungsberichts über ein Mädchen, 12 Jahre. Situation: Schulangst nach der Trennung der Eltern, belastete familiäre Lage, das Jugendamt ist eingebunden. Gliedere in Ausgangslage, Beobachtungen, Ziele und nächste Schritte. Namen und Details ergänze ich selbst im Dokument. Ich prüfe den Entwurf fachlich und entscheide über Inhalt und Maßnahmen.</p>
+          </div>
+          <p class="muted" style="margin:0;font-size:15px">Gleiche Aufgabe, aber ohne Angaben, die auf eine Person schließen lassen. Die KI liefert nur einen Entwurf, der Mensch prüft und entscheidet.</p>
+        </div>
+      </div>
+      <ul class="demo-tips">
+        <li><b>DSGVO (Art. 5): so wenig Daten wie möglich</b>Keine Namen, Adressen, Geburtsdaten oder Aktenzeichen eingeben. Platzhalter nutzen, Details erst im eigenen Dokument ergänzen.</li>
+        <li><b>AI Act (Art. 14): Mensch entscheidet</b>KI erstellt Entwürfe. Fachliche Prüfung und Entscheidung bleiben bei Ihnen. Für Hochrisiko-Systeme sieht der AI Act menschliche Aufsicht vor.</li>
+        <li><b>KI-Kompetenz und Vorgaben</b>Der AI Act (Art. 4) verpflichtet Anbieter und Betreiber, die KI-Kompetenz ihrer Beschäftigten zu fördern. Ob ein Tool erlaubt ist, klären Sie mit Ihrer Datenschutzstelle, etwa über einen Auftragsverarbeitungsvertrag (Art. 28 DSGVO).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="beispiel-woche">
+    <div class="wrap">
+      <div class="head">
+        <span class="label">Beispiel 2 · Planung</span>
+        <h2>Die Woche planen, mit KI als Unterstützung</h2>
+        <p class="muted">Sie nennen feste Termine und Prioritäten, die KI schlägt daraus einen Wochenplan vor. Sie passen ihn an und entscheiden.</p>
+      </div>
+      <div class="week-wrap">
+        <div class="box">
+          <span class="tag">Ihr Auftrag</span>
+          <p class="prompt">Hilf mir, meine Arbeitswoche zu planen. Feste Termine: Mo 10:00 Teamsitzung, Di 14:00 Fallbesprechung, Do 09:00 Hilfeplangespräch, Fr 12:00 Dienstschluss. Offen: Dokumentation (hoch), Entwurf eines Entwicklungsberichts (hoch), Netzwerktreffen vorbereiten (mittel), KI-Fortbildung (niedrig). Lege wichtige Aufgaben in ruhige Zeitfenster und plane Puffer für Ungeplantes ein. Es folgen keine Angaben zu Klientinnen und Klienten.</p>
+        </div>
+        <div class="box good">
+          <span class="tag">Vorschlag der KI</span>
+          <div class="week" id="week"><div class="day"><div class="dn">Mo</div><div class="slot fest"><small>10:00 · fest</small>Teamsitzung</div><div class="slot hoch"><small>11:30 · hoch</small>Dokumentation nachtragen</div><div class="slot niedrig"><small>14:00 · Puffer</small>Zeit für Ungeplantes</div></div><div class="day"><div class="dn">Di</div><div class="slot hoch"><small>09:00 · hoch</small>Entwurf Entwicklungs&shy;bericht mit KI</div><div class="slot fest"><small>14:00 · fest</small>Fallbesprechung</div></div><div class="day"><div class="dn">Mi</div><div class="slot hoch"><small>09:00 · hoch</small>Entwurf fachlich prüfen und überarbeiten</div><div class="slot mittel"><small>13:00 · mittel</small>Netzwerktreffen vorbereiten</div></div><div class="day"><div class="dn">Do</div><div class="slot fest"><small>09:00 · fest</small>Hilfeplangespräch</div><div class="slot hoch"><small>11:00 · hoch</small>Dokumentation abschließen</div><div class="slot niedrig"><small>14:00 · Puffer</small>Zeit für Ungeplantes</div></div><div class="day"><div class="dn">Fr</div><div class="slot mittel"><small>09:00 · mittel</small>Netzwerktreffen fertig vorbereiten</div><div class="slot niedrig"><small>10:30 · niedrig</small>KI-Fortbildung: Modul bearbeiten</div><div class="slot fest"><small>12:00 · fest</small>Dienstschluss</div></div></div>
+          <div class="legend"><span><i class="fest"></i>Fester Termin</span><span><i class="hoch"></i>Hohe Priorität</span><span><i class="mittel"></i>Mittel</span><span><i class="niedrig"></i>Niedrig oder Puffer</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint" id="beispiel-recherche">
+    <div class="wrap">
+      <div class="head">
+        <span class="label">Beispiel 3 · Recherche</span>
+        <h2>Recherche: Welche Paragrafen, welche Lösungen?</h2>
+        <p class="muted">Die KI findet mögliche Normen und Ideen für die nächsten Schritte. Prüfen und entscheiden müssen Sie. Das Beispiel ist frei erfunden und keine Rechtsberatung.</p>
+      </div>
+      <div class="week-wrap">
+        <div class="box">
+          <span class="tag">Ihr Auftrag</span>
+          <p class="prompt">Ein Mann, Mitte 40, ist wohnungslos und übernachtet bei Bekannten. Das Sozialamt hat seinen Antrag auf Hilfe abgelehnt. Welche Rechtsnormen sind für den Fall relevant? Nenne Fundstellen, schlage mögliche nächste Schritte vor und kennzeichne, was ich selbst am Gesetzestext prüfen muss. Es folgen keine Namen oder Aktenzeichen.</p>
+        </div>
+        <div class="box good">
+          <span class="tag">Vorschlag der KI</span>
+          <div class="res3">
+            <div>
+              <h3>Mögliche Normen</h3>
+              <ul>
+                <li><b>§ 67 SGB XII</b>Hilfe zur Überwindung besonderer sozialer Schwierigkeiten, etwa bei Wohnungslosigkeit, wenn sich Betroffene nicht aus eigener Kraft helfen können.</li>
+                <li><b>§ 84 SGG</b>Widerspruch gegen den Bescheid, in der Regel innerhalb eines Monats nach Bekanntgabe.</li>
+                <li><b>§ 44 SGB X</b>Überprüfung eines Bescheids, der bereits bestandskräftig ist, wenn er rechtswidrig sein könnte.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Lösungsideen</h3>
+              <ul>
+                <li><b>Ablehnungsgrund klären</b>Wurde kein Bedarf gesehen, oder gehen andere Leistungen vor (§ 67 Satz 2 SGB XII)?</li>
+                <li><b>Frist wahren</b>Widerspruch rechtzeitig einlegen. Die Begründung lässt sich oft nachreichen.</li>
+                <li><b>Bedarf konkret schildern</b>Wohnsituation, Schwierigkeiten und bisherige Versuche, sich selbst zu helfen.</li>
+                <li><b>Fachstellen einbinden</b>Beratungsstelle der Wohnungslosenhilfe oder Rechtsberatung.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Das prüfen Sie selbst</h3>
+              <ul>
+                <li><b>Gesetzestext</b>Jeden Paragrafen im aktuellen Wortlaut nachlesen, zum Beispiel auf gesetze-im-internet.de.</li>
+                <li><b>Frist</b>Maßgeblich ist die Rechtsbehelfsbelehrung im Bescheid, nicht die KI-Antwort.</li>
+                <li><b>Einzelfall</b>Zuständigkeit und Besonderheiten klären, bei Bedarf mit Rechtsberatung.</li>
+                <li><b>Fehlerquelle KI</b>KI kann Normen falsch zuordnen oder erfinden.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="ablauf">
+    <div class="wrap">
+      <div class="head">
+        <span class="label">Ablauf</span>
+        <h2>Von der Anfrage bis zur Umsetzung</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <small>Schritt 1</small>
+          <h3>Erstgespräch</h3>
+          <p class="muted">Wir klären Ausgangslage, Ziele und Rahmen. Unverbindlich.</p>
+        </div>
+        <div class="step">
+          <small>Schritt 2</small>
+          <h3>Konzept</h3>
+          <p class="muted">Sie erhalten einen konkreten Vorschlag, zugeschnitten auf Ihr Team und Ihre Einrichtung.</p>
+        </div>
+        <div class="step">
+          <small>Schritt 3</small>
+          <h3>Umsetzung</h3>
+          <p class="muted">Durchführung vor Ort oder online, auf Wunsch mit Nachbereitung für das Team.</p>
+        </div>
+      </div>
+      <p style="margin-top: 40px"><a class="btn solid" href="#kontakt">Erstgespräch anfragen</a></p>
+    </div>
+  </section>
+
+  <section class="band" id="wissen">
+    <div class="wrap">
+      <div class="head">
+        <span class="label">Wissen</span>
+        <h2>Lesen, hören, weiterdenken</h2>
+        <p class="muted">Eine Auswahl an Quellen zu KI in der Sozialen Arbeit.</p>
+      </div>
+      <div class="groups">
+
+        <div class="group">
+          <h3>Podcast</h3>
+          <a class="res" href="https://www.ardsounds.de/sendung/der-ki-podcast/urn:ard:show:65505255c703e51e/" target="_blank" rel="noopener">
+            <span class="res-t">Der KI-Podcast</span>
+            <span class="res-m">ARD (BR24 und SWR) · wöchentlich · Tipp</span>
+            <span class="res-d">Was KI wirklich kann, was Marketing ist und wie man sie sinnvoll nutzt. Gut für den Einstieg.</span>
+          </a>
+        </div>
+
+        <div class="group">
+          <h3>Literatur</h3>
+          <a class="res" href="https://link.springer.com/book/10.1007/978-3-658-49009-6" target="_blank" rel="noopener">
+            <span class="res-t">Künstliche Intelligenz in der Sozialen Arbeit: Potenziale, Herausforderungen und Ethik im digitalen Zeitalter</span>
+            <span class="res-m">Plafky, Badertscher · Springer VS 2025</span>
+            <span class="res-d">Verbindet Theorie mit Praxisbeispielen und führt auch ohne technischen Hintergrund in die kritische Bewertung von KI ein.</span>
+          </a>
+          <a class="res" href="https://beltz.de/fachmedien/sozialpaedagogik-soziale-arbeit/kuenstliche-intelligenz-in-der-sozialen-arbeit-grundlagen-fuer-theorie-und-praxis/BEL448561" target="_blank" rel="noopener">
+            <span class="res-t">Künstliche Intelligenz in der Sozialen Arbeit: Grundlagen für Theorie und Praxis</span>
+            <span class="res-m">Linnemann, Löhe, Rottkemper (Hrsg.) · Beltz Juventa 2025</span>
+            <span class="res-d">Führt in die Grundlagen von KI ein und verbindet Technik, Ethik und Praxis, mit Blick auf die Verantwortung der Fachkräfte.</span>
+          </a>
+        </div>
+
+        <div class="group">
+          <h3>Forschung</h3>
+          <a class="res" href="https://www.institut-fuer-menschenrechte.de/fileadmin/Redaktion/Publikationen/Information/Information_Algorithmische_Entscheidungssysteme.pdf" target="_blank" rel="noopener">
+            <span class="res-t">Algorithmische Entscheidungssysteme: Menschenrechtliche Vorgaben und Entwicklungen auf internationaler Ebene</span>
+            <span class="res-m">Öktem · Deutsches Institut für Menschenrechte 2021</span>
+            <span class="res-d">Zeigt, welche Rechte betroffen sind, wenn Algorithmen über Menschen mitentscheiden, und was daraus folgt. Wichtig für alle, die in der Sozialen Arbeit mit Leistungen und Daten zu tun haben.</span>
+          </a>
+        </div>
+
+        <div class="group">
+          <h3>Artikel</h3>
+          <a class="res" href="https://www.bfh.ch/soziale-arbeit/de/aktuell/blog-knoten-maschen/artikel/ki-in-der-sozialen-arbeit-wo-stehen-wir/" target="_blank" rel="noopener">
+            <span class="res-t">KI in der Sozialen Arbeit: Wo stehen wir?</span>
+            <span class="res-m">Kessler, Strazzeri, Joder · Blog knoten &amp; maschen, BFH Soziale Arbeit 2026</span>
+            <span class="res-d">Eine Befragung von 282 Fachpersonen zeigt, wo KI im Alltag schon genutzt wird, vor allem bei Texten, Recherche und Verwaltung, und was sich die Praxis wünscht: klare Regeln, Datenschutz und praxisnahe Weiterbildung.</span>
+          </a>
+        </div>
+
+
+
+      </div>
+    </div>
+  </section>
+
+  <section class="band about" id="ueber-mich">
+    <div class="wrap">
+      <div class="about-top">
+        <div class="about-head">
+          <span class="label">Über mich</span>
+          <h2>Michael Schalla</h2>
+        </div>
+        <div class="text">
+          <p class="muted">Ich bin Michael Schalla, Sozialarbeiter und ausgebildeter Medientechniker. Ich arbeite in der Hilfe für Menschen in besonderen sozialen Schwierigkeiten (§ 67 SGB XII) und studiere im Master Soziale Arbeit als Menschenrechtsprofession. Davor war ich in der humanitären Hilfe tätig und über zehn Jahre selbstständig im Kultur- und Veranstaltungsbereich.</p>
+          <p class="muted">Mein Schwerpunkt im Studium ist KI-Ethik. Daneben arbeite ich intensiv mit Künstlicher Intelligenz und baue niedrigschwellige Anwendungen auf, die meine tägliche Arbeit vereinfachen.</p>
+          <p class="muted">Mein Blick auf KI verbindet drei Perspektiven: die Technik, also wie KI inhaltlich funktioniert, die Praxis der Sozialen Arbeit und die ethisch-rechtliche Seite. In meinen Weiterbildungen zeige ich, was in der Sozialen Arbeit niedrigschwellig möglich ist und wo die Grenzen liegen.</p>
+        </div>
+        <img class="photo" src="michael-schalla.jpg" width="800" height="1000" alt="Porträt von Michael Schalla">
+      </div>
+      <div class="about-lists">
+        <div class="col">
+          <h3>Stationen</h3>
+          <ol class="stations">
+          <li>
+            <span class="when">2012</span>
+            <div><b>Ausbildung als Medientechniker</b></div>
+          </li>
+          <li>
+            <span class="when">2025</span>
+            <div><b>Bachelorstudium Soziale Arbeit</b></div>
+          </li>
+          <li>
+            <span class="when">aktuell</span>
+            <div><b>Masterstudium Soziale Arbeit als Menschenrechtsprofession</b><span class="note">Schwerpunkt KI-Ethik</span></div>
+          </li>
+        </ol>
+        </div>
+        <div class="col">
+          <h3>Qualifikationen und Zertifikate</h3>
+          <ul class="stations">
+          <li>
+            <span class="when">2026</span>
+            <div><b>AI and Social Work</b><span class="note">Virtuelle Hochschule Bayern (vhb)</span></div>
+          </li>
+          <li>
+            <span class="when">2026</span>
+            <div><b>AI and Digital Transformation in Government</b><span class="note">University of Oxford (Saïd Business School, mit UNESCO)</span></div>
+          </li>
+          <li>
+            <span class="when">2026</span>
+            <div><b>Elements of AI</b><span class="note">University of Helsinki</span></div>
+          </li>
+        </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint contact" id="kontakt">
+    <div class="wrap">
+      <h2>Lassen Sie uns sprechen.</h2>
+      <p class="muted">Schreiben Sie kurz, worum es in Ihrem Team geht. Ich melde mich zeitnah bei Ihnen.</p>
+      <a class="mail" data-m="1">kontakt (at) ki-soziale-arbeit.eu</a>
+    </div>
+  </section>
+  <section class="legal" id="impressum">
+    <div class="wrap">
+      <h2>Impressum</h2>
+      <p class="muted"><b>Angaben gemäß § 5 DDG</b><br>Michael Schalla<br>Scharnweberstraße 130<br>13405 Berlin</p>
+      <p class="muted"><b>Kontakt</b><br>E-Mail: <a data-m="1">kontakt (at) ki-soziale-arbeit.eu</a></p>
+      <p class="muted"><b>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</b><br>Michael Schalla, Anschrift wie oben</p>
+      <p class="muted"><b>Verbraucherstreitbeilegung</b><br>Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+    </div>
+  </section>
+
+  <section class="legal" id="datenschutz">
+    <div class="wrap">
+      <h2>Datenschutz</h2>
+      <h3>Verantwortlicher</h3>
+      <p class="muted">Michael Schalla, Scharnweberstraße 130, 13405 Berlin, E-Mail: <a data-m="1">kontakt (at) ki-soziale-arbeit.eu</a></p>
+      <h3>Hosting über GitHub Pages</h3>
+      <p class="muted">Diese Website wird über GitHub Pages bereitgestellt (GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA, ein Unternehmen von Microsoft). Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Daten, insbesondere Ihre IP-Adresse, Datum und Uhrzeit, den aufgerufenen Inhalt sowie Browser- und Geräteinformationen, um die Seite auszuliefern und die Sicherheit zu gewährleisten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren und effizienten Bereitstellung des Angebots). Dabei kann eine Übermittlung in die USA stattfinden. Sie stützt sich auf die Standardvertragsklauseln der EU-Kommission beziehungsweise, soweit der Anbieter zertifiziert ist, auf den Angemessenheitsbeschluss zum EU-US Data Privacy Framework.</p>
+      <h3>Keine Cookies, kein Tracking</h3>
+      <p class="muted">Ich setze keine Cookies, keine Analyse- oder Tracking-Werkzeuge und keine extern eingebundenen Schriften ein. Alle Schriften und Bilder werden von dieser Website selbst geladen.</p>
+      <h3>Kontaktaufnahme per E-Mail</h3>
+      <p class="muted">Wenn Sie mir schreiben, verarbeite ich Ihre Angaben (E-Mail-Adresse, Inhalt der Nachricht), um Ihre Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b oder f DSGVO. Ich lösche die Daten, sobald die Anfrage erledigt ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen. Das E-Mail-Postfach wird bei IONOS SE, Elgendorfer Str. 57, 56410 Montabaur betrieben, mit dem ein Vertrag zur Auftragsverarbeitung besteht. Bitte senden Sie mir keine Namen, Sozialdaten oder andere sensible Daten von Klientinnen und Klienten.</p>
+      <h3>Externe Links</h3>
+      <p class="muted">Diese Seite enthält Links zu anderen Websites (zum Beispiel ARD, Springer, Beltz, Deutsches Institut für Menschenrechte, BFH). Beim Anklicken gelten die Datenschutzhinweise der jeweiligen Anbieter.</p>
+      <h3>Ihre Rechte</h3>
+      <p class="muted">Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Wenden Sie sich dafür an die oben genannte E-Mail-Adresse. Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit, Alt-Moabit 59-61, 10555 Berlin.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Michael Schalla</span>
+    <span class="links">
+      <a href="#impressum">Impressum</a>
+      <a href="#datenschutz">Datenschutz</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  function fit() {
+    var name = document.querySelector('.brand b');
+    var tag = document.querySelector('.brand span');
+    if (!name || !tag) return;
+    tag.style.letterSpacing = '0px';
+    var target = name.getBoundingClientRect().width;
+    var natural = tag.getBoundingClientRect().width;
+    var gaps = tag.textContent.length - 1;
+    if (gaps > 0 && target > 0) tag.style.letterSpacing = ((target - natural) / gaps) + 'px';
+  }
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
+</script>
+
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.tabbar a'));
+  var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function spy() {
+    var line = window.innerHeight * 0.35, cur = -1;
+    targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top <= line) cur = i; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = links.length - 1;
+    links.forEach(function (a, i) {
+      if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', spy, { passive: true });
+  window.addEventListener('resize', spy);
+  spy();
+})();
+</script>
+
+<script>
+(function () {
+  var el = document.getElementById('demo-typed');
+  if (!el) return;
+  var text = el.getAttribute('aria-label');
+  el.textContent = '';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) { el.textContent = text; return; }
+  var caret = document.createElement('span'); caret.className = 'caret-d'; caret.setAttribute('aria-hidden', 'true');
+  var node = document.createTextNode(''); el.appendChild(node); el.appendChild(caret);
+  var i = 0;
+  function step() {
+    i += 1; node.nodeValue = text.slice(0, i);
+    if (i >= text.length) { setTimeout(function () { if (caret.parentNode) caret.parentNode.removeChild(caret); }, 2000); return; }
+    setTimeout(step, 22 + Math.random() * 22);
+  }
+  var started = false;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting && !started) { started = true; io.disconnect(); setTimeout(step, 400); } });
+  }, { threshold: 0.6 });
+  io.observe(el.closest('.demo'));
+})();
+</script>
+
+<script>
+(function () {
+  var w = document.getElementById('week'); if (!w) return;
+  var slots = w.querySelectorAll('.slot');
+  slots.forEach(function (s, i) { s.style.transitionDelay = (i * 120) + 'ms'; });
+  if (!('IntersectionObserver' in window)) { w.classList.add('go'); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { w.classList.add('go'); io.disconnect(); } });
+  }, { threshold: 0.35 });
+  io.observe(w);
+})();
+</script>
+<script>
+/* Sichtbar bleibt "kontakt (at) …"; der Mailto-Link wird erst im Browser zusammengesetzt (Schutz vor automatischem Auslesen) */
+(function(){var u='kontakt',d='ki-soziale-arbeit',t='eu',a=u+String.fromCharCode(64)+d+'.'+t;
+document.querySelectorAll('a[data-m]').forEach(function(e){e.href='mailto:'+a;e.removeAttribute('data-m');});})();
+</script>
+</body>
+</html>
