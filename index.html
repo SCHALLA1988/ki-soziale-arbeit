@@ -2,13 +2,14 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KI-Weiterbildung Soziale Arbeit · Michael Schalla</title>
 <meta name="description" content="Praxisnahe KI-Weiterbildung für die Soziale Arbeit: Impulse, Workshops und Begleitung für Träger, Teams und Einzelpersonen. Mit Haltung, Datenschutz und fachlicher Verantwortung.">
 <meta name="author" content="Michael Schalla">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#0F1412">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#F6F8F6">
 <link rel="canonical" href="https://ki-soziale-arbeit.eu/">
 <link rel="preload" href="fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/Inter-Bold.woff" as="font" type="font/woff" crossorigin>
@@ -20,6 +21,7 @@
 <meta property="og:description" content="Praxisnahe KI-Weiterbildung für die Soziale Arbeit: Impulse, Workshops und Begleitung für Träger, Teams und Einzelpersonen. Mit Haltung, Datenschutz und fachlicher Verantwortung.">
 <meta property="og:url" content="https://ki-soziale-arbeit.eu/">
 <meta property="og:image" content="https://ki-soziale-arbeit.eu/michael-schalla.jpg">
+<meta property="og:image:alt" content="Porträt von Michael Schalla">
 <meta name="twitter:card" content="summary">
 <style>
 /* Schrift: Inter (SIL Open Font License), selbst gehostet, nur lateinische Zeichen. Lizenz: fonts/OFL.txt */
@@ -27,33 +29,8 @@
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/Inter-Medium.woff') format('woff'); }
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/Inter-SemiBold.woff') format('woff'); }
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/Inter-Bold.woff') format('woff'); }
-/* Layout: eine ruhige Einzelseite, schmale Spalte, viel Luft, Linien statt Kästen. Dunkel zuerst, hell folgt dem System. */
+/* Layout: eine ruhige Einzelseite, schmale Spalte, viel Luft, Linien statt Kästen. Immer hell, unabhängig von der Systemeinstellung. */
 :root {
-  --bg: #0F1412;
-  --surface: #171E1B;
-  --line: #26302C;
-  --fg: #E8EEEA;
-  --muted: #9AA8A1;
-  --accent: #E2B04A;
-  --on-accent: #0F1412;
-  --display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
-  color-scheme: dark;
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --bg: #F6F8F6;
-    --surface: #FFFFFF;
-    --line: #D9E1DC;
-    --fg: #14201B;
-    --muted: #4F5F57;
-    --accent: #8A5A00;
-    --on-accent: #FFFFFF;
-    color-scheme: light;
-  }
-}
-:root[data-theme="light"] {
   --bg: #F6F8F6;
   --surface: #FFFFFF;
   --line: #D9E1DC;
@@ -61,9 +38,13 @@
   --muted: #4F5F57;
   --accent: #8A5A00;
   --on-accent: #FFFFFF;
-  color-scheme: light;
+  --display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  color-scheme: only light;
 }
 
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
@@ -112,14 +93,15 @@ p { margin: 0; }
 .brand b { font-family: var(--display); font-size: 26px; line-height: 1.1; white-space: nowrap; }
 .brand span { font-family: var(--mono); font-size: 12px; text-transform: uppercase; white-space: nowrap; color: var(--muted); }
 /* Navigation: Leiste in der Kopfzeile, Symbol über Beschriftung */
-.tabbar { flex: 1 1 100%; max-width: 100%; box-sizing: border-box; display: flex; gap: 0; padding: 6px; border: 1px solid var(--line); border-radius: 28px; background: var(--surface); }
-.tabbar a { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 2px; border-radius: 20px; font-size: 11px; font-weight: 500; line-height: 1.2; white-space: nowrap; color: var(--muted); }
+.tabbar { position: relative; flex: 1 1 100%; max-width: 100%; box-sizing: border-box; display: flex; gap: 0; padding: 6px; border: 1px solid var(--line); border-radius: 28px; background: var(--surface); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.tabbar::-webkit-scrollbar { display: none; }
+.tabbar a { flex: 1 0 auto; min-width: 68px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 8px; border-radius: 20px; font-size: 12px; font-weight: 500; line-height: 1.2; white-space: nowrap; color: var(--muted); }
 .tabbar a:hover { color: var(--fg); }
 .tabbar a[aria-current] { color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, transparent); }
 .tabbar svg { width: 24px; height: 24px; flex: none; }
-@media (max-width: 380px) { .tabbar a { font-size: 9px; padding: 10px 0; letter-spacing: -0.03em; } .tabbar { padding: 3px; } .tabbar svg { width: 20px; height: 20px; } }
-@media (max-width: 420px) { .tabbar a { font-size: 10px; letter-spacing: -0.01em; } .tabbar { padding: 4px; } }
-@media (min-width: 640px) { .tabbar { flex: 0 0 auto; gap: 2px; } .tabbar a { padding: 8px 16px; font-size: 13px; } .top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); } }
+@media (min-width: 640px) { .tabbar { flex: 0 1 auto; gap: 2px; } .tabbar a { flex: 0 0 auto; min-width: 0; padding: 8px 16px; font-size: 13px; } }
+/* Fixierte Kopfzeile nur, wenn sie einzeilig bleibt; sonst würde sie Sprungziele verdecken */
+@media (min-width: 900px) { .top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); } }
 
 /* Tipp-Effekt in der Hero-Überschrift */
 .tw .c { visibility: hidden; }
@@ -133,7 +115,8 @@ p { margin: 0; }
 @keyframes i-blink { 50% { opacity: 0.12; } }
 @media (prefers-reduced-motion: reduce) { .tw .caret::after, .tw .c.hot.blink { animation: none; } }
 
-@media (min-width: 640px) { main[id], section[id] { scroll-margin-top: 128px; } }
+section[id] { scroll-margin-top: 16px; }
+@media (min-width: 900px) { main[id], section[id] { scroll-margin-top: 128px; } }
 
 /* Buttons */
 .btn { display: inline-block; padding: 14px 28px; border-radius: 8px; font-weight: 600; font-size: 16px; }
@@ -192,8 +175,6 @@ a.res .res-t::after { content: "\00a0↗"; font-family: var(--body); font-size: 
 .about-lists { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
 .about-lists .col { min-width: 0; display: flex; flex-direction: column; gap: 16px; }
 .photo { grid-area: photo; width: 132px; max-width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; display: block; border: 1px solid var(--line); border-radius: 10px; }
-/* Dunkelmodus: Foto im Farbton der Seite (Duotone), damit der helle Hintergrund nicht herausleuchtet */
-@media (prefers-color-scheme: dark) { .photo { filter: url(#duo); } }
 .about .text { grid-area: text; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
 .about .text p { max-width: 60ch; }
 /* Ab Tablet: gleiche zwei Spalten für Text/Foto und für die Listen darunter, alles bündig */
@@ -286,7 +267,6 @@ footer a:hover { color: var(--fg); }
 <noscript><style>.slot{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.06 0.66"/><feFuncG type="table" tableValues="0.08 0.71"/><feFuncB type="table" tableValues="0.07 0.69"/></feComponentTransfer></filter></svg>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top">
@@ -372,6 +352,8 @@ footer a:hover { color: var(--fg); }
           chars.forEach(function (c) { c.classList.remove('on'); });
           if (caret.parentNode) caret.parentNode.removeChild(caret);
         }
+        var done = false;
+        setTimeout(function () { if (!done) chars.forEach(function (c) { c.classList.add('on'); }); }, 12000);
         function play() {
           reset();
           var mine = token;
@@ -384,6 +366,7 @@ footer a:hover { color: var(--fg); }
             c.parentNode.insertBefore(caret, c.nextSibling);
             i += 1;
             if (i >= chars.length) {
+              done = true;
               timer = setTimeout(function () {
                 if (mine === token && caret.parentNode) caret.parentNode.removeChild(caret);
               }, 2400);
@@ -520,7 +503,7 @@ footer a:hover { color: var(--fg); }
           <span class="tag">Besser so · DSGVO und AI Act</span>
           <div class="stack">
             <p class="prompt ghost" aria-hidden="true">Schreibe den Entwurf eines Entwicklungsberichts über ein Mädchen, 12 Jahre. Situation: Schulangst nach der Trennung der Eltern, belastete familiäre Lage, das Jugendamt ist eingebunden. Gliedere in Ausgangslage, Beobachtungen, Ziele und nächste Schritte. Namen und Details ergänze ich selbst im Dokument. Ich prüfe den Entwurf fachlich und entscheide über Inhalt und Maßnahmen.</p>
-            <p class="prompt" id="demo-typed" aria-label="Schreibe den Entwurf eines Entwicklungsberichts über ein Mädchen, 12 Jahre. Situation: Schulangst nach der Trennung der Eltern, belastete familiäre Lage, das Jugendamt ist eingebunden. Gliedere in Ausgangslage, Beobachtungen, Ziele und nächste Schritte. Namen und Details ergänze ich selbst im Dokument. Ich prüfe den Entwurf fachlich und entscheide über Inhalt und Maßnahmen.">Schreibe den Entwurf eines Entwicklungsberichts über ein Mädchen, 12 Jahre. Situation: Schulangst nach der Trennung der Eltern, belastete familiäre Lage, das Jugendamt ist eingebunden. Gliedere in Ausgangslage, Beobachtungen, Ziele und nächste Schritte. Namen und Details ergänze ich selbst im Dokument. Ich prüfe den Entwurf fachlich und entscheide über Inhalt und Maßnahmen.</p>
+            <p class="prompt" id="demo-typed">Schreibe den Entwurf eines Entwicklungsberichts über ein Mädchen, 12 Jahre. Situation: Schulangst nach der Trennung der Eltern, belastete familiäre Lage, das Jugendamt ist eingebunden. Gliedere in Ausgangslage, Beobachtungen, Ziele und nächste Schritte. Namen und Details ergänze ich selbst im Dokument. Ich prüfe den Entwurf fachlich und entscheide über Inhalt und Maßnahmen.</p>
           </div>
           <p class="muted" style="margin:0;font-size:15px">Gleiche Aufgabe, aber ohne Angaben, die auf eine Person schließen lassen. Die KI liefert nur einen Entwurf, der Mensch prüft und entscheidet.</p>
         </div>
@@ -809,6 +792,12 @@ footer a:hover { color: var(--fg); }
     links.forEach(function (a, i) {
       if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
+    var bar = links[0] && links[0].parentNode, act = bar && bar.querySelector('[aria-current]');
+    if (!act && bar && bar.scrollLeft) bar.scrollLeft = 0;
+    if (act && bar.scrollWidth > bar.clientWidth + 2) {
+      var want = act.offsetLeft - (bar.clientWidth - act.offsetWidth) / 2;
+      if (Math.abs(bar.scrollLeft - want) > 4) bar.scrollLeft = want;
+    }
   }
   window.addEventListener('scroll', spy, { passive: true });
   window.addEventListener('resize', spy);
@@ -820,10 +809,12 @@ footer a:hover { color: var(--fg); }
 (function () {
   var el = document.getElementById('demo-typed');
   if (!el) return;
-  var text = el.getAttribute('aria-label');
-  el.textContent = '';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce || !('IntersectionObserver' in window)) { el.textContent = text; return; }
+  if (reduce || !('IntersectionObserver' in window)) return;
+  var text = el.textContent;
+  el.setAttribute('role', 'group');
+  el.setAttribute('aria-label', text);
+  el.textContent = '';
   var caret = document.createElement('span'); caret.className = 'caret-d'; caret.setAttribute('aria-hidden', 'true');
   var node = document.createTextNode(''); el.appendChild(node); el.appendChild(caret);
   var i = 0;
@@ -833,10 +824,11 @@ footer a:hover { color: var(--fg); }
     setTimeout(step, 22 + Math.random() * 22);
   }
   var started = false;
+  /* Beobachtet nur den Textblock selbst (klein), nicht den hohen Kasten: startet zuverlässig auch auf schmalen Handys */
   var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting && !started) { started = true; io.disconnect(); setTimeout(step, 400); } });
-  }, { threshold: 0.6 });
-  io.observe(el.closest('.demo'));
+    es.forEach(function (e) { if (e.isIntersecting && !started) { started = true; io.disconnect(); setTimeout(step, 300); } });
+  }, { threshold: 0, rootMargin: '0px 0px -25% 0px' });
+  io.observe(el);
 })();
 </script>
 
@@ -848,7 +840,7 @@ footer a:hover { color: var(--fg); }
   if (!('IntersectionObserver' in window)) { w.classList.add('go'); return; }
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { w.classList.add('go'); io.disconnect(); } });
-  }, { threshold: 0.35 });
+  }, { threshold: 0, rootMargin: '0px 0px -15% 0px' });
   io.observe(w);
 })();
 </script>
